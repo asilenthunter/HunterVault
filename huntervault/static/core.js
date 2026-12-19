@@ -64,6 +64,7 @@ HV.I18N = {
     backToProjects: 'Projects', deleted: 'Deleted', recorded: 'Recorded', noProjects: 'No projects here yet.',
     earned: 'Earned from projects', openValue: 'Open value', status_done: 'received', clearFilters: 'Clear',
     shortcut: 'Press N anywhere to add an entry',
+    side_collapse: 'Collapse sidebar', side_expand: 'Expand sidebar', menu: 'Menu',
     f_reason: 'Reason — why was it spent?', ph_reason: 'e.g. monthly rent, laptop repair, course fee…',
     ph_category_exp: 'e.g. Obligations, Personal expenses', f_party_exp: 'Paid to', f_party_inc: 'Received from',
     hint_expense: 'Every expense needs a source (category) and a reason. New sources are saved for future entries.',
@@ -135,6 +136,7 @@ HV.I18N = {
     backToProjects: 'المشاريع', deleted: 'تم الحذف', recorded: 'تم التسجيل', noProjects: 'لا توجد مشاريع هنا بعد.',
     earned: 'المكتسب من المشاريع', openValue: 'قيمة المفتوح', status_done: 'مستلم', clearFilters: 'مسح',
     shortcut: 'اضغط N في أي مكان لإضافة قيد',
+    side_collapse: 'طي القائمة', side_expand: 'توسيع القائمة', menu: 'القائمة',
     f_reason: 'السبب — لماذا صُرف المبلغ؟', ph_reason: 'مثال: إيجار الشهر، تصليح لابتوب، رسوم كورس…',
     ph_category_exp: 'مثال: التزامات، مصاريف شخصية', f_party_exp: 'دُفع إلى', f_party_inc: 'استُلم من',
     hint_expense: 'كل صرف يحتاج مصدراً (صنفاً) وسبباً. المصادر الجديدة تُحفظ للاستخدام لاحقاً.',
@@ -179,6 +181,8 @@ HV.cc = (hex) => {
   return '#' + [hue(h + 1 / 3), hue(h), hue(h - 1 / 3)].map((v) => Math.round(v * 255).toString(16).padStart(2, '0')).join('');
 };
 try { HV.applyTheme(localStorage.getItem('hv.theme') || 'dark'); } catch (e) { /* ignore */ }
+/* sidebar: restore collapsed state before first paint */
+try { if (localStorage.getItem('hv.side') === 'collapsed') document.documentElement.classList.add('side-collapsed'); } catch (e) { /* ignore */ }
 
 HV.LINKS = { github: 'https://github.com/asilenthunter/HunterVault', telegram: 'https://t.me/xeecb' };
 HV.lang = 'en';

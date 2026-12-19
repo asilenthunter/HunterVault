@@ -48,6 +48,9 @@
     trend: '<path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
     github: '<path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>',
     send: '<path d="m21.5 3.5-19 7.3 6.8 2.4m12.2-9.7-3.4 17-8.8-7.3m12.2-9.7L9.3 13.2V19l3-3.2"/>',
+    panel: '<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M9.5 4.5v15"/>',
+    menu: '<path d="M4 7h16M4 12h16M4 17h10"/>',
+    globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.3 2.4 3.4 5.2 3.4 8.5s-1.1 6.1-3.4 8.5c-2.3-2.4-3.4-5.2-3.4-8.5S9.7 5.9 12 3.5z"/>',
     sources: '<path d="M12 3.5a8.5 8.5 0 1 0 8.5 8.5H12z"/><path d="M15 3.8V9h5.2A8.5 8.5 0 0 0 15 3.8z"/>',
   };
   const eb = (ic, text) => `<div class="eyebrow">${icon(ic)}<span>${text}</span></div>`;
@@ -137,12 +140,20 @@
   function render() {
     document.querySelectorAll('[data-i18n]').forEach((el) => (el.textContent = t(el.dataset.i18n)));
     $('#themeBtn').innerHTML = (HV.theme === 'dark' ? IC_SUN : IC_MOON) + `<span>${HV.theme === 'dark' ? t('th_light') : t('th_dark')}</span>`;
-    $('#langBtn').innerHTML = `<span>${t('language')}</span>`;
+    $('#langBtn').innerHTML = icon('globe') + `<span>${t('language')}</span>`;
+    const collapsed = document.documentElement.classList.contains('side-collapsed');
+    const sideTip = (collapsed ? t('side_expand') : t('side_collapse')) + '  (Ctrl+B)';
+    $('#sideToggle').innerHTML = icon('panel');
+    $('#sideToggle').dataset.tip = sideTip; $('#sideToggle').setAttribute('aria-label', sideTip);
+    $('#menuBtn').innerHTML = icon('menu'); $('#menuBtn').setAttribute('aria-label', t('menu'));
+    $('#newBtn').dataset.tip = t('newTx');
+    $('#themeBtn').dataset.tip = HV.theme === 'dark' ? t('th_light') : t('th_dark');
+    $('#langBtn').dataset.tip = t('language');
     const overdue = S.data.transactions.filter((x) => x.status === 'pending' && x.date < HV.today()).length;
     $('#nav').innerHTML = NAV.map((v) => {
       const active = S.view === v || (S.view === 'project' && v === 'projects');
       const badge = v === 'upcoming' && overdue ? `<span class="badge">${overdue}</span>` : '';
-      return `<button class="nav-item ${active ? 'active' : ''}" data-act="nav" data-v="${v}">${icon(v)}<span>${t('nav_' + v)}</span>${badge}</button>`;
+      return `<button class="nav-item ${active ? 'active' : ''}" data-act="nav" data-v="${v}" data-tip="${esc(t('nav_' + v))}">${icon(v)}<span>${t('nav_' + v)}</span>${badge}</button>`;
     }).join('');
     const p = S.view === 'project' ? proj(S.projectId) : null;
     if (S.view === 'project' && !p) S.view = 'projects';
@@ -710,7 +721,9 @@
 
   /* ---------- events ---------- */
   const ACTIONS = {
-    nav: (el) => { S.view = el.dataset.v; render(); window.scrollTo(0, 0); },
+    nav: (el) => { S.view = el.dataset.v; document.documentElement.classList.remove('side-open'); render(); window.scrollTo(0, 0); },
+    side: () => toggleSide(),
+    'side-mobile': () => document.documentElement.classList.toggle('side-open'),
     preset: (el) => { S.preset = el.dataset.v; S.anchor = HV.today(); localStorage.setItem('hv.preset', S.preset); render(); },
     shift: (el) => { S.anchor = HV.shiftAnchor(S.preset, S.anchor, +el.dataset.v); render(); },
     'tx-add': (el) => txModal({}, { kind: el.dataset.kind || 'income', status: el.dataset.status || 'done' }),
@@ -809,7 +822,14 @@
       }
     } catch (err) { toast(err.message, 'err'); }
   });
+  function toggleSide() {
+    const c = document.documentElement.classList.toggle('side-collapsed');
+    try { localStorage.setItem('hv.side', c ? 'collapsed' : 'open'); } catch (e) { /* ignore */ }
+    render();
+  }
   document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.code === 'KeyB') { e.preventDefault(); toggleSide(); return; }
+    if (e.key === 'Escape' && document.documentElement.classList.contains('side-open')) { document.documentElement.classList.remove('side-open'); return; }
     const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName);
     if (e.key === 'Escape' && $('#modalRoot').innerHTML) { $('#modalRoot').innerHTML = ''; return; }
     if (typing || e.ctrlKey || e.metaKey || e.altKey || $('#modalRoot').innerHTML) return;

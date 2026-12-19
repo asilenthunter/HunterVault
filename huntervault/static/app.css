@@ -70,7 +70,7 @@ a { color: inherit; }
 .hidden { display: none !important; }
 
 /* ---------- layout ---------- */
-.app { display: grid; grid-template-columns: 236px 1fr; min-height: 100vh; }
+.app { --side-w: 236px; display: grid; grid-template-columns: var(--side-w) minmax(0, 1fr); min-height: 100vh; transition: grid-template-columns 0.24s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .side { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: 24px; padding: 20px 14px; border-inline-end: 1px solid var(--line); background: var(--side-bg); backdrop-filter: blur(12px); }
 .brand { display: flex; align-items: center; gap: 10px; padding: 2px 8px; }
 .logo { width: 28px; height: 28px; }
@@ -385,8 +385,7 @@ html[dir="rtl"] .chart text { unicode-bidi: plaintext; }
   .tx .tx-cat { display: none; }
 }
 @media (max-width: 760px) {
-  .app { grid-template-columns: 1fr; }
-  .side { position: static; height: auto; }
+  .app { grid-template-columns: minmax(0, 1fr); }
   .main { padding: 20px; }
   .row2, .row3, .checks, .donut-wrap { grid-template-columns: 1fr; }
 }
@@ -407,3 +406,48 @@ html[dir="rtl"] .kpi-val, html[dir="rtl"] .bigmoney { text-align: right; }
 [data-theme="light"] .stepper button { box-shadow: 0 1px 1px rgba(24, 24, 27, 0.04); }
 .kpi.cc .kpi-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .kpi.cc .kpi-foot { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex-shrink: 1; }
+
+/* ---------- collapsible sidebar ---------- */
+.brand { position: relative; }
+.brand-text { min-width: 0; flex: 1; white-space: nowrap; }
+.side-toggle { display: grid; place-items: center; width: 30px; height: 30px; flex: none; border: 0; border-radius: 8px; background: none; color: var(--muted); cursor: pointer; transition: background 0.12s, color 0.12s; }
+.side-toggle:hover { background: var(--hover); color: var(--text); }
+.side-toggle .ic { width: 18px; height: 18px; }
+.nav-item, .side-foot .btn { position: relative; }
+.side-foot .btn .ic { width: 15px; height: 15px; }
+.menu-btn { display: none; width: 38px; padding: 0; }
+.menu-btn .ic { width: 18px; height: 18px; }
+.scrim { display: none; }
+
+@media (min-width: 761px) {
+  .side { overflow-x: hidden; }
+  html.side-collapsed .app { --side-w: 68px; }
+  html.side-collapsed .side { overflow: visible; padding-inline: 14px; z-index: 20; }
+  html.side-collapsed .brand { flex-direction: column; gap: 14px; padding: 2px 0; }
+  html.side-collapsed .brand-text,
+  html.side-collapsed .nav-item > span:not(.badge),
+  html.side-collapsed #newBtn .lbl,
+  html.side-collapsed .toggles .btn span,
+  html.side-collapsed .credit { display: none; }
+  html.side-collapsed .side-toggle .ic { transform: scaleX(-1); }
+  html.side-collapsed .nav-item { justify-content: center; padding: 9px 0; }
+  html.side-collapsed .nav-item .badge { position: absolute; top: 3px; inset-inline-end: 3px; padding: 0 4px; line-height: 15px; font-size: 9.5px; }
+  html.side-collapsed .toggles { grid-template-columns: 1fr; }
+  html.side-collapsed #newBtn .plus { font-size: 18px; }
+  /* tooltips for the icon rail */
+  html.side-collapsed .side [data-tip]:hover::after {
+    content: attr(data-tip); position: absolute; top: 50%; inset-inline-start: calc(100% + 12px); transform: translateY(-50%);
+    background: var(--raised); color: var(--text); border: 1px solid var(--line-strong); border-radius: 7px;
+    padding: 5px 10px; font-size: 12.5px; font-weight: 500; white-space: nowrap; box-shadow: var(--shadow); z-index: 30; pointer-events: none;
+    animation: fade 0.12s ease-out;
+  }
+}
+@media (max-width: 760px) {
+  .side-toggle { display: none; }
+  .menu-btn { display: inline-flex; }
+  .side { position: fixed; top: 0; bottom: 0; inset-inline-start: 0; width: 264px; height: 100vh; z-index: 45; transform: translateX(-100%); transition: transform 0.24s cubic-bezier(0.2, 0.7, 0.2, 1); background: var(--surface); }
+  html[dir="rtl"] .side { transform: translateX(100%); }
+  html.side-open .side { transform: none; box-shadow: var(--shadow); }
+  html.side-open .scrim { display: block; position: fixed; inset: 0; z-index: 44; background: var(--overlay); animation: fade 0.15s; }
+}
+@media (prefers-reduced-motion: reduce) { .app, .side { transition: none; } }
