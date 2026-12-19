@@ -27,7 +27,30 @@
     categories: '<path d="M12 3.5a8.5 8.5 0 1 0 8.5 8.5H12z"/><path d="M15 3.8V9h5.2A8.5 8.5 0 0 0 15 3.8z"/>',
     reports: '<path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6"/>',
     settings: '<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
+    in: '<path d="M17 7 7 17M7 9v8h8"/>',
+    out: '<path d="M7 17 17 7M9 7h8v8"/>',
+    net: '<path d="M12 4v16M8 20h8M5 7h14"/><path d="M5 7l-2.5 6a2.7 2.7 0 0 0 5 0zM19 7l-2.5 6a2.7 2.7 0 0 0 5 0z"/>',
+    folder: '<path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/>',
+    chart: '<path d="M4 20h16M7 16v-4M12 16V7M17 16v-7"/>',
+    activity: '<path d="M3 12h4l3-7 4 14 3-7h4"/>',
+    calendar: '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+    alert: '<path d="M10.3 4.3 2.8 17.5A2 2 0 0 0 4.5 20.5h15a2 2 0 0 0 1.7-3L13.7 4.3a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4M12 17v.01"/>',
+    check: '<circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-4.9"/>',
+    list: '<path d="M10 6.5h10M10 12h10M10 17.5h10"/><path d="m3.8 6.5 1.3 1.3L7.5 5.3M3.8 12l1.3 1.3 2.4-2.5M3.8 17.5l1.3 1.3 2.4-2.5"/>',
+    text: '<path d="M4 6h16M4 10.5h16M4 15h11M4 19.5h7"/>',
+    history: '<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4.5v4h4M12 8v4.2l2.8 1.8"/>',
+    wallet: '<path d="M18 9.5V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5.5a2 2 0 0 0-2-2H4"/><path d="M16 14.5h.01"/>',
+    coins: '<circle cx="9" cy="9" r="5.5"/><path d="M15 10.1a5.5 5.5 0 1 1-4.9 4.9"/>',
+    database: '<ellipse cx="12" cy="6" rx="7.5" ry="2.8"/><path d="M4.5 6v12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8V6M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/>',
+    info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.01"/>',
+    inbox: '<path d="M3.5 13.5 6 6h12l2.5 7.5V18a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 18z"/><path d="M3.5 13.5h5l1 2.5h5l1-2.5h5"/>',
+    target: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="0.6"/>',
+    trend: '<path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+    github: '<path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>',
+    send: '<path d="m21.5 3.5-19 7.3 6.8 2.4m12.2-9.7-3.4 17-8.8-7.3m12.2-9.7L9.3 13.2V19l3-3.2"/>',
+    sources: '<path d="M12 3.5a8.5 8.5 0 1 0 8.5 8.5H12z"/><path d="M15 3.8V9h5.2A8.5 8.5 0 0 0 15 3.8z"/>',
   };
+  const eb = (ic, text) => `<div class="eyebrow">${icon(ic)}<span>${text}</span></div>`;
   const icon = (n) => `<svg viewBox="0 0 24 24" class="ic" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg>`;
   const svg = (p) => `<svg viewBox="0 0 24 24" class="ic" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">${p}</svg>`;
   const IC_SUN = svg('<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>');
@@ -63,8 +86,8 @@
   }
   const chip = (c) => (c ? `<span class="chip"><i style="background:${esc(HV.cc(c.color))}"></i>${esc(HV.cname(c))}</span>` : '');
   const seg = (name, opts, val) => `<div class="seg">${opts.map(([v, l]) => `<label><input type="radio" name="${name}" value="${v}" ${v === val ? 'checked' : ''}><span>${l}</span></label>`).join('')}</div>`;
-  const kpi = (label, val, foot, cls = '') => `<div class="card kpi ${cls}"><div class="kpi-label">${label}</div><div class="kpi-val" title="${esc(String(val).replace(/<[^>]+>/g, ''))}">${val}</div><div class="kpi-foot">${foot}</div></div>`;
-  const empty = (msg) => `<div class="empty">${msg || t('noData')}</div>`;
+  const kpi = (label, val, foot, cls = '', ic = 'chart') => `<div class="card kpi ${cls}"><div class="kpi-top"><div class="kpi-label">${label}</div><span class="kpi-ic">${icon(ic)}</span></div><div class="kpi-val" title="${esc(String(val).replace(/<[^>]+>/g, ''))}">${val}</div><div class="kpi-foot">${foot}</div></div>`;
+  const empty = (msg) => `<div class="empty"><span class="empty-ic">${icon('inbox')}</span><div>${msg || t('noData')}</div></div>`;
   const opt = (v, l, cur) => `<option value="${esc(v)}" ${String(v) === String(cur) ? 'selected' : ''}>${esc(l)}</option>`;
   const relDays = (d) => { const n = HV.daysBetween(HV.today(), d); return n === 0 ? [t('today'), ''] : n > 0 ? [t('inDays', { n }), ''] : [t('daysLate', { n: -n }), 'late']; };
 
@@ -122,6 +145,7 @@
     if (S.view === 'project' && !p) S.view = 'projects';
     const key = S.view === 'project' ? 'projects' : S.view;
     $('#viewTitle').textContent = p ? p.title : t('nav_' + key);
+    $('#viewIcon').innerHTML = icon(p ? 'folder' : key);
     $('#viewSub').textContent = p ? [p.client, p.category_id ? HV.cname(cat(p.category_id)) : ''].filter(Boolean).join(' · ') : t('sub_' + key);
     $('#rangebar').innerHTML = ['overview', 'transactions', 'categories'].includes(S.view) ? rangeBar() : '';
     $('#view').innerHTML = VIEWS[S.view]();
@@ -208,23 +232,23 @@
     const recent = c.inR.filter((x) => x.status === 'done').slice(0, 7);
     return `
       <div class="kpis">
-        ${kpi(t('income'), money(c.income), `${c.incCount} ${t('entries')}`, 'pos')}
-        ${kpi(t('expenses'), money(c.expense), `${c.expCount} ${t('entries')}`)}
-        ${kpi(t('net'), money(c.net), c.income ? `${Math.round((c.net / c.income) * 100)}% ${t('margin')}` : '—', c.net < 0 ? 'neg' : '')}
-        ${kpi(t('upcoming'), money(pin), overdue ? `<span class="warn">${overdue} ${t('overdue')}</span>` : `${pend.length} ${t('pending')}`)}
-        ${kpi(t('activeProjects'), open.length, `${money(openVal)} ${t('expectedShort')}`)}
+        ${kpi(t('income'), money(c.income), `${c.incCount} ${t('entries')}`, 'pos', 'in')}
+        ${kpi(t('expenses'), money(c.expense), `${c.expCount} ${t('entries')}`, '', 'out')}
+        ${kpi(t('net'), money(c.net), c.income ? `${Math.round((c.net / c.income) * 100)}% ${t('margin')}` : '—', c.net < 0 ? 'neg' : '', 'net')}
+        ${kpi(t('upcoming'), money(pin), overdue ? `<span class="warn">${overdue} ${t('overdue')}</span>` : `${pend.length} ${t('pending')}`, '', 'upcoming')}
+        ${kpi(t('activeProjects'), open.length, `${money(openVal)} ${t('expectedShort')}`, '', 'folder')}
       </div>
       <div class="grid2">
-        <div class="card span2"><div class="card-h"><div class="eyebrow">${t('flow')}</div>
+        <div class="card span2"><div class="card-h">${eb('chart', t('flow'))}
           <div class="legend"><span><i class="li"></i>${t('income')}</span><span><i class="le"></i>${t('expense')}</span></div></div>
           ${barChart(c)}</div>
-        <div class="card"><div class="card-h"><div class="eyebrow">${t('bySource')}</div><span class="muted small">${c.bySource.length} ${t('sources')}</span></div>
+        <div class="card"><div class="card-h">${eb('in', t('bySource'))}<span class="muted small">${c.bySource.length} ${t('sources')}</span></div>
           <div class="donut-wrap">${donut(c.bySource, c.income)}<div>${breakdown(c.bySource.slice(0, 5))}</div></div></div>
-        <div class="card"><div class="card-h"><div class="eyebrow">${t('byExpense')}</div></div>
+        <div class="card"><div class="card-h">${eb('out', t('byExpense'))}</div>
           <div class="donut-wrap">${donut(c.byExpense, c.expense)}<div>${breakdown(c.byExpense.slice(0, 5))}</div></div></div>
-        <div class="card"><div class="card-h"><div class="eyebrow">${t('nextUp')}</div><button class="btn tiny ghost" data-act="nav" data-v="upcoming">${t('seeAll')}</button></div>
+        <div class="card"><div class="card-h">${eb('calendar', t('nextUp'))}<button class="btn tiny ghost" data-act="nav" data-v="upcoming">${t('seeAll')}</button></div>
           ${next.map((x) => txRow(x, { compact: true })).join('') || empty(t('noUpcoming'))}</div>
-        <div class="card"><div class="card-h"><div class="eyebrow">${t('recent')}</div><button class="btn tiny ghost" data-act="nav" data-v="transactions">${t('seeAll')}</button></div>
+        <div class="card"><div class="card-h">${eb('activity', t('recent'))}<button class="btn tiny ghost" data-act="nav" data-v="transactions">${t('seeAll')}</button></div>
           ${recent.map((x) => txRow(x, { compact: true })).join('') || empty()}</div>
       </div>`;
   }
@@ -277,17 +301,17 @@
     const pin = HV.sum(pend.filter((x) => x.kind === 'income')), pout = HV.sum(pend.filter((x) => x.kind === 'expense'));
     const openP = S.data.projects.filter((p) => isOpen(p) && (+p.expected || 0) > paid(p));
     const pipe = openP.reduce((a, p) => a + (+p.expected - paid(p)), 0);
-    const groups = [[t('overdue'), pend.filter((x) => x.date < today)], [t('next7'), pend.filter((x) => x.date >= today && x.date <= wk)], [t('later'), pend.filter((x) => x.date > wk)]];
+    const groups = [[t('overdue'), pend.filter((x) => x.date < today), 'alert'], [t('next7'), pend.filter((x) => x.date >= today && x.date <= wk), 'calendar'], [t('later'), pend.filter((x) => x.date > wk), 'upcoming']];
     return `<div class="kpis">
-        ${kpi(t('pendingIn'), money(pin), `${pend.filter((x) => x.kind === 'income').length} ${t('entries')}`, 'pos')}
-        ${kpi(t('pendingOut'), money(pout), `${pend.filter((x) => x.kind === 'expense').length} ${t('entries')}`)}
-        ${kpi(t('pipeline'), money(pipe), `${openP.length} ${t('nav_projects')}`)}
-        ${kpi(t('projectedNet'), money(pin + pipe - pout), '')}
+        ${kpi(t('pendingIn'), money(pin), `${pend.filter((x) => x.kind === 'income').length} ${t('entries')}`, 'pos', 'in')}
+        ${kpi(t('pendingOut'), money(pout), `${pend.filter((x) => x.kind === 'expense').length} ${t('entries')}`, '', 'out')}
+        ${kpi(t('pipeline'), money(pipe), `${openP.length} ${t('nav_projects')}`, '', 'target')}
+        ${kpi(t('projectedNet'), money(pin + pipe - pout), '', '', 'trend')}
       </div>
       <div class="toolbar"><div class="spacer"></div><button class="btn" data-act="tx-add" data-kind="expense" data-status="pending">− ${t('expense')}</button><button class="btn primary" data-act="tx-add" data-kind="income" data-status="pending">+ ${t('upcoming')}</button></div>
       <div class="stack">
-        ${pend.length ? groups.filter((g) => g[1].length).map(([label, list]) => `<div class="card"><div class="card-h"><div class="eyebrow">${label}</div><span class="mono small muted">${money(HV.sum(list.filter((x) => x.kind === 'income')))}</span></div>${list.map((x) => txRow(x, { receive: true, rel: true })).join('')}</div>`).join('') : `<div class="card">${empty(t('noUpcoming'))}</div>`}
-        ${openP.length ? `<div class="card"><div class="card-h"><div class="eyebrow">${t('pipeline')}</div></div>
+        ${pend.length ? groups.filter((g) => g[1].length).map(([label, list, ic]) => `<div class="card ${ic === 'alert' ? 'is-late' : ''}"><div class="card-h">${eb(ic, label)}<span class="mono small muted">${money(HV.sum(list.filter((x) => x.kind === 'income')))}</span></div>${list.map((x) => txRow(x, { receive: true, rel: true })).join('')}</div>`).join('') : `<div class="card">${empty(t('noUpcoming'))}</div>`}
+        ${openP.length ? `<div class="card"><div class="card-h">${eb('target', t('pipeline'))}</div>
           <table class="table"><thead><tr><th>${t('t_title')}</th><th>${t('t_client')}</th><th>${t('t_status')}</th><th>${t('t_due')}</th><th class="num">${t('t_remaining')}</th></tr></thead><tbody>
           ${openP.map((p) => `<tr class="click" data-act="proj-open" data-id="${p.id}"><td>${esc(p.title)}</td><td class="muted">${esc(p.client)}</td><td><span class="pill st-${p.status}">${t('st_' + p.status)}</span></td><td class="mono small ${p.due_date && p.due_date < today ? 'warn' : ''}">${p.due_date ? HV.fmtDate(p.due_date) : '—'}</td><td class="num">${money(p.expected - paid(p))}</td></tr>`).join('')}
           </tbody></table></div>` : ''}
@@ -302,10 +326,10 @@
     const earned = HV.sum(S.data.transactions.filter((x) => x.project_id && x.kind === 'income' && x.status === 'done'));
     const openVal = open.reduce((a, p) => a + Math.max(0, (+p.expected || 0) - paid(p)), 0);
     return `<div class="kpis">
-        ${kpi(t('st_open'), open.length, `${all.filter((p) => p.status === 'active').length} ${t('st_active')}`)}
-        ${kpi(t('openValue'), money(openVal), t('t_remaining'))}
-        ${kpi(t('st_completed'), all.filter((p) => p.status === 'completed').length, '')}
-        ${kpi(t('earned'), money(earned), '', 'pos')}
+        ${kpi(t('st_open'), open.length, `${all.filter((p) => p.status === 'active').length} ${t('st_active')}`, '', 'folder')}
+        ${kpi(t('openValue'), money(openVal), t('t_remaining'), '', 'wallet')}
+        ${kpi(t('st_completed'), all.filter((p) => p.status === 'completed').length, '', '', 'check')}
+        ${kpi(t('earned'), money(earned), '', 'pos', 'coins')}
       </div>
       <div class="toolbar"><div class="tabs" style="margin:0;flex:1">${tabs.map(([k, l]) => `<button class="tab ${S.pf === k ? 'active' : ''}" data-act="pf" data-v="${k}">${k === 'all' ? t('all') : k === 'open' ? t('st_open') : t('st_' + k)}<span class="n">${l.length}</span></button>`).join('')}</div>
         <button class="btn primary" data-act="proj-add">+ ${t('newProject')}</button></div>
@@ -336,18 +360,18 @@
       <div class="statusbar seg">${['pending', 'active', 'completed', 'cancelled'].map((s) => `<button class="seg-btn ${p.status === s ? 'active' : ''}" data-act="proj-status" data-v="${s}">${t('st_' + s)}</button>`).join('')}</div>
       <div class="detail">
         <div class="stack">
-          <div class="card"><div class="eyebrow">${t('t_details')}</div><div class="prose">${p.details ? esc(p.details) : `<span class="muted">${t('noDetails')}</span>`}</div></div>
-          <div class="card"><div class="card-h"><div class="eyebrow">${t('t_subtasks')}</div><span class="mono small muted">${pr.done}/${pr.total} · ${Math.round(pr.pct)}%</span></div>
+          <div class="card"><div class="card-h">${eb('text', t('t_details'))}</div><div class="prose">${p.details ? esc(p.details) : `<span class="muted">${t('noDetails')}</span>`}</div></div>
+          <div class="card"><div class="card-h">${eb('list', t('t_subtasks'))}<span class="mono small muted">${pr.done}/${pr.total} · ${Math.round(pr.pct)}%</span></div>
             <div class="progress"><span style="width:${pr.pct}%"></span></div>
             <div class="subs">${(p.subtasks || []).map((s, i) => `<div class="sub ${s.done ? 'done' : ''}"><button class="check" data-act="sub-toggle" data-i="${i}">${s.done ? '✓' : ''}</button><span>${esc(s.text)}</span>${s.done_at ? `<span class="muted small mono">${HV.fmtDate(s.done_at.slice(0, 10))}</span>` : ''}<button class="x" data-act="sub-del" data-i="${i}">×</button></div>`).join('')}</div>
             <form class="inline" data-form="sub-add"><input name="text" placeholder="${t('t_addSubtask')}" required autocomplete="off"><button class="btn">+</button></form></div>
-          <div class="card"><div class="eyebrow">${t('t_log')}</div>
+          <div class="card"><div class="card-h" style="margin-bottom:0">${eb('history', t('t_log'))}</div>
             <form class="inline" data-form="note-add" style="margin-top:12px"><input name="text" placeholder="${t('t_addNote')}" required autocomplete="off"><button class="btn">+</button></form>
             <div class="timeline">${[...(p.log || [])].reverse().map((l) => `<div class="tl ${esc(l.type)}"><div class="tl-dot"></div><div><div class="tl-text">${esc(logText(l))}</div><div class="muted small mono">${HV.fmtDT(l.at)}</div></div></div>`).join('')}</div></div>
         </div>
         <div class="stack">
           <div class="card">
-            <div class="eyebrow">${t('t_paid')}</div>
+            ${eb('wallet', t('t_paid'))}
             <div class="bigmoney" style="margin:6px 0 2px">${money(pd)}</div>
             <div class="muted small">${t('t_expected')}: <span class="mono">${money(p.expected)}</span> · ${t('t_remaining')}: <span class="mono">${money(Math.max(0, p.expected - pd))}</span></div>
             <div class="progress" style="margin:12px 0 6px"><span style="width:${p.expected ? Math.min(100, (pd / p.expected) * 100) : 0}%"></span></div>
@@ -355,7 +379,7 @@
             ${meta(t('t_start'), HV.fmtDate(p.start_date))}${meta(t('t_due'), p.due_date ? HV.fmtDate(p.due_date) + (isOpen(p) ? ` <span class="muted small">(${relDays(p.due_date)[0]})</span>` : '') : '')}
             ${meta(t('t_done'), HV.fmtDate(p.done_date))}${meta(t('t_created'), HV.fmtDT(p.created_at))}
           </div>
-          <div class="card"><div class="card-h"><div class="eyebrow">${t('t_payments')}</div><button class="btn tiny" data-act="proj-pay">+ ${t('t_recordPayment')}</button></div>
+          <div class="card"><div class="card-h">${eb('coins', t('t_payments'))}<button class="btn tiny" data-act="proj-pay">+ ${t('t_recordPayment')}</button></div>
             ${pays.map((x) => txRow(x, { compact: true })).join('') || empty()}</div>
         </div>
       </div>`;
@@ -372,7 +396,7 @@
         const at = allDone.filter((y) => y.category_id === x.id && (y.kind === kind));
         return { x, g, total: HV.sum(at), count: at.length };
       }).sort((a, b) => (b.g?.total || 0) - (a.g?.total || 0) || b.total - a.total);
-      return `<div class="card"><div class="card-h"><div class="eyebrow">${kind === 'income' ? t('bySource') : t('byExpense')}</div><button class="btn tiny" data-act="cat-add" data-kind="${kind}">+ ${t('newCategory')}</button></div>
+      return `<div class="card"><div class="card-h">${eb(kind === 'income' ? 'in' : 'out', kind === 'income' ? t('bySource') : t('byExpense'))}<button class="btn tiny" data-act="cat-add" data-kind="${kind}">+ ${t('newCategory')}</button></div>
         ${rows.length ? `<table class="table"><thead><tr><th>${t('c_name')}</th><th class="num">${t('c_inRange')}</th><th class="num">${t('c_share')}</th><th class="num">${t('c_count')}</th><th class="num">${t('c_total')}</th></tr></thead><tbody>
         ${rows.map(({ x, g, total, count }) => `<tr class="click" data-act="cat-edit" data-id="${x.id}"><td>${chip(x)}</td><td class="num">${money(g?.total || 0)}</td>
           <td class="num" style="min-width:120px"><div>${(g?.pct || 0).toFixed(1)}%</div><div class="bar"><span style="width:${g?.pct || 0}%;background:${esc(HV.cc(x.color))}"></span></div></td>
@@ -419,7 +443,7 @@
     }[r.type];
     const m = S.data.meta;
     return `<div class="grid2">
-      <div class="card"><div class="card-h"><div class="eyebrow">${t('rep_title')}</div></div>
+      <div class="card"><div class="card-h">${eb('reports', t('rep_title'))}</div>
         <div class="opts">
           <div class="seg" style="flex-wrap:wrap">${types.map(([k, l]) => `<button class="seg-btn ${r.type === k ? 'active' : ''}" data-act="rep-type" data-v="${k}">${l}</button>`).join('')}</div>
           ${inputs}
@@ -437,7 +461,7 @@
           </div>
           ${m.pdf_engine ? '' : `<div class="hint">${t('rep_noEngine')}</div>`}
         </div></div>
-      <div class="card"><div class="card-h"><div class="eyebrow">${t('bk_title')}</div></div>
+      <div class="card"><div class="card-h">${eb('database', t('bk_title'))}</div>
         <div class="opts">
           <div class="btnrow"><button class="btn primary" data-act="bk-export">${t('bk_export')}</button><button class="btn" data-act="bk-import">${t('bk_import')}</button><button class="btn" data-act="bk-snapshot">${t('bk_snapshot')}</button></div>
           <div class="hint">${t('bk_auto')}</div>
@@ -481,11 +505,11 @@
         <label class="field"><span>${t('set_owner')}</span><input name="owner" value="${esc(s.owner)}" maxlength="80"></label>
         <div><button class="btn primary">${t('save')}</button></div>
       </form></div>
-      <div class="card"><div class="card-h"><div class="eyebrow">${t('about')}</div><span class="mono small muted">v${esc(S.data.meta.version)}</span></div>
+      <div class="card"><div class="card-h">${eb('info', t('about'))}<span class="mono small muted">v${esc(S.data.meta.version)}</span></div>
         <p class="muted" style="margin-top:0">${t('about_txt')}</p>
         <div class="links">
-          <a href="${HV.LINKS.github}" target="_blank" rel="noopener"><span>${t('gh')}</span><span>github.com/asilenthunter</span></a>
-          <a href="${HV.LINKS.telegram}" target="_blank" rel="noopener"><span>${t('tg')}</span><span>t.me/xeecb</span></a>
+          <a href="${HV.LINKS.github}" target="_blank" rel="noopener"><span>${icon('github')}${t('gh')}</span><span>github.com/asilenthunter</span></a>
+          <a href="${HV.LINKS.telegram}" target="_blank" rel="noopener"><span>${icon('send')}${t('tg')}</span><span>t.me/xeecb</span></a>
         </div>
         <div class="field" style="margin-top:14px"><span>${t('bk_dataDir')}</span><div class="path">${esc(S.data.meta.data_dir)}</div></div>
       </div>

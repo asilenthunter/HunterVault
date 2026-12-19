@@ -173,7 +173,7 @@ HV.cc = (hex) => {
   const max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2, d = max - min;
   let h = 0, s = d ? (l > 0.5 ? d / (2 - max - min) : d / (max + min)) : 0;
   if (d) h = max === r ? ((g - b) / d + (g < b ? 6 : 0)) / 6 : max === g ? ((b - r) / d + 2) / 6 : ((r - g) / d + 4) / 6;
-  const L = Math.min(0.72, Math.max(0.12, 1 - l)), S = Math.min(1, s * 1.1);
+  const L = 0.2 + (1 - l) * 0.55, S = Math.min(1, s * 0.6);
   const q = L < 0.5 ? L * (1 + S) : L + S - L * S, p = 2 * L - q;
   const hue = (t) => { t = (t + 1) % 1; return t < 1 / 6 ? p + (q - p) * 6 * t : t < 0.5 ? q : t < 2 / 3 ? p + (q - p) * (2 / 3 - t) * 6 : p; };
   return '#' + [hue(h + 1 / 3), hue(h), hue(h - 1 / 3)].map((v) => Math.round(v * 255).toString(16).padStart(2, '0')).join('');
