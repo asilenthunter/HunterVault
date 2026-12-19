@@ -86,7 +86,10 @@
   }
   const chip = (c) => (c ? `<span class="chip"><i style="background:${esc(HV.cc(c.color))}"></i>${esc(HV.cname(c))}</span>` : '');
   const seg = (name, opts, val) => `<div class="seg">${opts.map(([v, l]) => `<label><input type="radio" name="${name}" value="${v}" ${v === val ? 'checked' : ''}><span>${l}</span></label>`).join('')}</div>`;
-  const kpi = (label, val, foot, cls = '', ic = 'chart') => `<div class="card kpi ${cls}"><div class="kpi-top"><div class="kpi-label">${label}</div><span class="kpi-ic">${icon(ic)}</span></div><div class="kpi-val" title="${esc(String(val).replace(/<[^>]+>/g, ''))}">${val}</div><div class="kpi-foot">${foot}</div></div>`;
+  const kpi = (label, val, foot, cls = '', ic = 'chart') => `<div class="card kpi cc ${cls}">
+      <div class="cc-top"><span class="cc-chip"></span><span class="kpi-ic">${icon(ic)}</span></div>
+      <div class="kpi-val" title="${esc(String(val).replace(/<[^>]+>/g, ''))}">${val}</div>
+      <div class="cc-bottom"><div class="kpi-label">${label}</div><div class="kpi-foot">${foot}</div></div></div>`;
   const empty = (msg) => `<div class="empty"><span class="empty-ic">${icon('inbox')}</span><div>${msg || t('noData')}</div></div>`;
   const opt = (v, l, cur) => `<option value="${esc(v)}" ${String(v) === String(cur) ? 'selected' : ''}>${esc(l)}</option>`;
   const relDays = (d) => { const n = HV.daysBetween(HV.today(), d); return n === 0 ? [t('today'), ''] : n > 0 ? [t('inDays', { n }), ''] : [t('daysLate', { n: -n }), 'late']; };
