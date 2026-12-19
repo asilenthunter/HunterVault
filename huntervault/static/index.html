@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HunterVault</title>
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/core.js"></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="side">
+      <div class="brand">
+        <img src="/static/icon.svg" alt="" class="logo">
+        <div>
+          <div class="brand-name">HunterVault</div>
+          <div class="brand-sub" data-i18n="tagline"></div>
+        </div>
+      </div>
+      <nav id="nav"></nav>
+      <div class="side-foot">
+        <button class="btn primary block" data-act="tx-add"><span class="plus">+</span> <span data-i18n="newTx"></span></button>
+        <div class="toggles"><button class="btn" id="themeBtn" data-act="theme"></button><button class="btn" id="langBtn" data-act="lang"></button></div>
+        <div class="kbd-hint" data-i18n="shortcut"></div>
+        <div class="credit"><a href="https://github.com/asilenthunter/HunterVault" target="_blank" rel="noopener">@asilenthunter</a> · <a href="https://t.me/xeecb" target="_blank" rel="noopener">t.me/xeecb</a></div>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="top">
+        <div class="top-title">
+          <h1 id="viewTitle"></h1>
+          <div class="sub" id="viewSub"></div>
+        </div>
+        <div id="rangebar" class="rangebar"></div>
+      </header>
+      <section id="view" class="view"><div class="loading">HunterVault…</div></section>
+    </main>
+  </div>
+  <div id="modalRoot"></div>
+  <div id="askRoot"></div>
+  <div id="toast"></div>
+  <input type="file" id="importFile" accept=".json,application/json" hidden>
+  <script src="/static/app.js"></script>
+</body>
+</html>
