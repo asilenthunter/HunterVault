@@ -339,7 +339,7 @@ def open_path(target):
 # ---------- HTTP ----------
 
 MIME = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
-        ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon", ".json": "application/json"}
+        ".svg": "image/svg+xml", ".woff2": "font/woff2", ".ttf": "font/ttf", ".png": "image/png", ".ico": "image/x-icon", ".json": "application/json"}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -366,7 +366,8 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(code)
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(body)))
-        self.send_header("Cache-Control", "no-store")
+        if not (extra and "Cache-Control" in extra):
+            self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Content-Security-Policy",
                          "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'")
@@ -448,7 +449,8 @@ class Handler(BaseHTTPRequestHandler):
         target = (STATIC / path.lstrip("/").removeprefix("static/")).resolve()
         if STATIC.resolve() not in target.parents or not target.is_file():
             return self.send_error(404)
-        self._send(200, target.read_bytes(), MIME.get(target.suffix, "application/octet-stream"))
+        extra = {"Cache-Control": "public, max-age=604800"} if target.suffix in (".woff2", ".ttf") else None
+        self._send(200, target.read_bytes(), MIME.get(target.suffix, "application/octet-stream"), extra)
 
 
 def ping(url):

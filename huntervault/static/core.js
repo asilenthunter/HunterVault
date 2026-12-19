@@ -254,7 +254,8 @@ HV.money = (n, cur = 'USD') => {
   n = +n || 0;
   const v = Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const sym = HV.SYM[String(cur).toUpperCase()] || (cur.length <= 2 ? cur : null);
-  return (n < 0 ? '−' : '') + (sym ? sym + v : v + ' ' + cur);
+  const out = (n < 0 ? '−' : '') + (sym ? sym + v : v + ' ' + cur);
+  return HV.lang === 'ar' ? '\u2066' + out + '\u2069' : out; // isolate so the sign stays left of the number in Arabic text
 };
 HV.compact = (n) => { n = +n || 0; const a = Math.abs(n); return a >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : a >= 1e3 ? (n / 1e3).toFixed(a >= 1e4 ? 0 : 1) + 'k' : String(Math.round(n)); };
 HV.sum = (arr) => arr.reduce((a, x) => a + (+x.amount || 0), 0);

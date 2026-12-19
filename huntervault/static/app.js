@@ -153,8 +153,8 @@
       const cx = L + i * bw + bw / 2;
       s += `<g><title>${HV.bucketLabel(x, c.unit)} — ${t('income')}: ${money(x.inc)} · ${t('expense')}: ${money(x.exp)}</title>
         <rect x="${L + i * bw}" y="0" width="${bw}" height="${H - B}" fill="transparent"/>
-        <rect class="bi" x="${cx - w - 1}" y="${y(x.inc)}" width="${w}" height="${Math.max(0, H - B - y(x.inc))}" rx="1.5"/>
-        <rect class="be" x="${cx + 1}" y="${y(x.exp)}" width="${w}" height="${Math.max(0, H - B - y(x.exp))}" rx="1.5"/></g>`;
+        <rect class="bi" x="${cx - w - 1}" y="${y(x.inc)}" width="${w}" height="${Math.max(0, H - B - y(x.inc))}" rx="2"/>
+        <rect class="be" x="${cx + 1}" y="${y(x.exp)}" width="${w}" height="${Math.max(0, H - B - y(x.exp))}" rx="2"/></g>`;
       if (i % step === 0) s += `<text x="${cx}" y="${H - 6}" text-anchor="middle">${esc(HV.bucketLabel(x, c.unit))}</text>`;
     });
     return s + '</svg>';

@@ -17,6 +17,9 @@ rm -rf "$DEST/huntervault"
 cp -r "$SRC/huntervault" "$DEST/"
 cp "$SRC/huntervault/static/icon.svg" "$ICONS/huntervault.svg"
 
+# Fonts: download from Google Fonts (pinned version, SHA-256 verified). Reuses files already fetched.
+"$SRC/fonts.sh" "$DEST/huntervault/static/fonts" || echo "  (continuing — system fonts will be used until ./fonts.sh succeeds)"
+
 cat > "$BIN/huntervault" <<LAUNCH
 #!/usr/bin/env bash
 exec python3 "$DEST/huntervault/server.py" "\$@"

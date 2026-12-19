@@ -66,7 +66,9 @@ You can also run it without installing:
 ./run.sh
 ```
 
-**Requirements:** Python 3.9 or newer, which Kali / Debian / Ubuntu already ship.
+**Requirements:** Python 3.9 or newer, which Kali / Debian / Ubuntu already ship, and `curl` or `wget` for the one-time font download.
+
+**Fonts:** `install.sh` downloads [Inter](https://rsms.me/inter/) and [IBM Plex Sans Arabic](https://github.com/IBM/plex) (SIL Open Font License, about 1.6 MB) from the official Google Fonts repository. Links are pinned to one version and every file is checked against its SHA-256 before use. If you are offline, the app still works with system fonts: run `./fonts.sh` later to add them.
 **Recommended:** `sudo apt install chromium`. With Chromium, HunterVault opens in its own window (no browser bar) and can write PDF files directly. Without Chromium it opens in your default browser, and you save PDFs with the report page's **Save as PDF** button.
 
 ## Usage
@@ -107,9 +109,12 @@ huntervault [--port 8765] [--no-browser] [--browser auto|app|default] [--backup]
 ```
 huntervault/
 ├── server.py           # HTTP server + JSON API + SQLite + backups + PDF (stdlib only)
+fonts.sh                # downloads + verifies fonts (run by install.sh / run.sh)
 └── static/
     ├── index.html      # app shell
-    ├── app.css         # UI theme
+    ├── app.css         # UI theme (dark + light)
+    ├── fonts.css       # @font-face for the downloaded fonts
+    ├── fonts/          # filled by fonts.sh (not in git)
     ├── core.js         # i18n, dates, money, analytics (shared)
     ├── app.js          # views, forms, events
     ├── report.html/css/js  # printable A4 report
@@ -145,6 +150,8 @@ git clone https://github.com/asilenthunter/HunterVault.git && cd HunterVault && 
 
 <div dir="rtl">
 
+التنصيب يحمّل الخطوط (Inter و IBM Plex Sans Arabic) تلقائياً من مستودع Google Fonts الرسمي، ويتحقق من بصمة كل ملف قبل استخدامه.
+
 بعدها افتح **HunterVault** من قائمة التطبيقات. للتبديل بين العربية والإنكليزية أو بين الداكن والفاتح استخدم الزرين أسفل القائمة الجانبية.
 
 المطور: [@asilenthunter](https://github.com/asilenthunter) · قناة تيليجرام: [t.me/xeecb](https://t.me/xeecb)
@@ -157,4 +164,4 @@ Made by **[@asilenthunter](https://github.com/asilenthunter)** · Telegram: **[t
 
 ## License
 
-MIT
+MIT. Fonts (downloaded at install): Inter and IBM Plex Sans Arabic, SIL Open Font License 1.1.
