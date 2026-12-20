@@ -20,6 +20,7 @@
 
   /* ---------- icons ---------- */
   const IC = {
+    trash: '<path d="M4.5 7h15M10 11v6M14 11v6M6.5 7l.8 11.2a2 2 0 0 0 2 1.8h5.4a2 2 0 0 0 2-1.8L17.5 7M9.5 7V5.5a1.5 1.5 0 0 1 1.5-1.5h2a1.5 1.5 0 0 1 1.5 1.5V7"/>',
     overview: '<path d="M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z"/>',
     transactions: '<path d="M7 20V4M7 4 3.5 7.5M7 4l3.5 3.5M17 4v16M17 20l-3.5-3.5M17 20l3.5-3.5"/>',
     upcoming: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
@@ -230,6 +231,7 @@
       ${o.compact ? '' : `<div class="tx-cat">${chip(c)}</div>`}
       <div class="tx-amt mono ${x.kind}">${sign}${money(x.amount)}</div>
       ${o.receive ? `<div style="display:flex;gap:10px;align-items:center"><span class="tx-rel ${rel[1]}">${rel[0]}</span><button class="btn tiny" data-act="tx-receive" data-id="${x.id}">${x.kind === 'income' ? t('markReceived') : t('markPaid')}</button></div>` : o.compact ? '' : '<div></div>'}
+      <button class="tx-del" data-act="tx-del" data-id="${x.id}" title="${t('delete')}" aria-label="${t('delete')}">${icon('trash')}</button>
     </div>`;
   }
 
@@ -620,14 +622,22 @@
       const row = await HV.api('POST', 'transactions', { ...body, date, status, description: n > 1 && !body.description ? t('recurring') : body.description });
       S.data.transactions.unshift(row);
       const p = row.project_id && proj(row.project_id);
-      if (p && row.kind === 'income' && row.status === 'done') await addLog(p, { type: 'payment', amount: row.amount, text: row.title });
+      if (p && row.kind === 'income' && row.status === 'done') await addLog(p, { type: 'payment', amount: row.amount, text: row.title, tx: row.id });
       date = f.repeat === 'weekly' ? HV.addDays(date, 7) : f.repeat === 'yearly' ? HV.addMonthsKeepDay(date, 12) : HV.addMonthsKeepDay(date, 1);
     }
     toast(n > 1 ? t('repeated', { n }) : t('saved'));
   }
   async function delTx(id) {
+    const x = S.data.transactions.find((y) => y.id === id);
     await HV.api('DELETE', `transactions/${id}`);
     S.data.transactions = S.data.transactions.filter((y) => y.id !== id);
+    // erase its payment line from the linked project's history
+    const p = x && x.project_id && proj(x.project_id);
+    if (p && p.log && p.log.length) {
+      let i = p.log.findIndex((l) => l.type === 'payment' && l.tx === id);
+      if (i < 0) i = p.log.findIndex((l) => l.type === 'payment' && l.tx == null && +l.amount === +x.amount && (l.text || '') === (x.title || ''));
+      if (i >= 0) await putProject(p, { log: p.log.filter((_, k) => k !== i) });
+    }
   }
 
   function projModal(p = {}) {
@@ -728,11 +738,19 @@
     shift: (el) => { S.anchor = HV.shiftAnchor(S.preset, S.anchor, +el.dataset.v); render(); },
     'tx-add': (el) => txModal({}, { kind: el.dataset.kind || 'income', status: el.dataset.status || 'done' }),
     'tx-edit': (el) => txModal(S.data.transactions.find((x) => x.id === +el.dataset.id)),
+    'tx-del': async (el) => {
+      const x = S.data.transactions.find((y) => y.id === +el.dataset.id);
+      if (!x) return;
+      const what = `${x.title || (cat(x.category_id) ? HV.cname(cat(x.category_id)) : t(x.kind))} · ${x.kind === 'income' ? '+' : '−'}${HV.money(x.amount).replace(/[\u2066-\u2069]/g, '')} · ${HV.fmtDate(x.date)}`;
+      if (await ask(t('confirmDeleteTx', { x: what }), t('delete'))) {
+        try { await delTx(x.id); toast(t('deleted')); render(); } catch (e) { toast(e.message, 'err'); }
+      }
+    },
     'tx-receive': async (el) => {
       const x = S.data.transactions.find((y) => y.id === +el.dataset.id);
       Object.assign(x, await HV.api('PUT', `transactions/${x.id}`, { status: 'done', date: HV.today() }));
       const p = x.project_id && proj(x.project_id);
-      if (p && x.kind === 'income') await addLog(p, { type: 'payment', amount: x.amount, text: x.title });
+      if (p && x.kind === 'income') await addLog(p, { type: 'payment', amount: x.amount, text: x.title, tx: x.id });
       toast(t('recorded')); render();
     },
     'txf-clear': () => { S.txf = { kind: '', status: '', cat: '', q: '' }; render(); },
