@@ -65,7 +65,7 @@ cd HunterVault
 ./install.sh
 ```
 
-The installer adds **HunterVault** with its icon to your applications menu (under **Office**). Open it from there, or run:
+The installer adds **HunterVault** with its icon to your applications menu (under **Office**) and puts a shortcut on your desktop (skip it with `./install.sh --no-desktop`). On GNOME, desktop icons only show if the *Desktop Icons* extension is on; you can also right-click the app in the menu and choose **Pin to Dash**. Open it from there, or run:
 
 ```bash
 huntervault

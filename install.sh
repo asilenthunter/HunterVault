@@ -48,6 +48,22 @@ Keywords=money;finance;bounty;bugbounty;projects;tasks;
 StartupWMClass=HunterVault
 DESK
 command -v update-desktop-database >/dev/null && update-desktop-database "$APPS" >/dev/null 2>&1 || true
+
+# Desktop shortcut (skip with: ./install.sh --no-desktop)
+if [[ " $* " != *" --no-desktop "* ]]; then
+  DESKTOP_DIR="${DESKTOP_DIR:-$(xdg-user-dir DESKTOP 2>/dev/null || echo "$HOME/Desktop")}"
+  if [[ -d "$DESKTOP_DIR" ]]; then
+    SHORTCUT="$DESKTOP_DIR/huntervault.desktop"
+    cp "$APPS/huntervault.desktop" "$SHORTCUT"
+    chmod +x "$SHORTCUT"
+    # mark as trusted so it opens on double-click (GNOME desktop icons, Xfce)
+    if command -v gio >/dev/null; then
+      gio set "$SHORTCUT" metadata::trusted true >/dev/null 2>&1 || true
+      gio set "$SHORTCUT" metadata::xfce-exe-checksum "$(sha256sum "$SHORTCUT" | cut -d' ' -f1)" >/dev/null 2>&1 || true
+    fi
+    echo "  + desktop shortcut: $SHORTCUT"
+  fi
+fi
 touch "$HICOLOR" 2>/dev/null || true
 command -v gtk-update-icon-cache >/dev/null && gtk-update-icon-cache -q -t -f "$HICOLOR" >/dev/null 2>&1 || true
 
