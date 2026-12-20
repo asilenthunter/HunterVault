@@ -4,6 +4,7 @@ set -euo pipefail
 PREFIX="${PREFIX:-$HOME/.local}"
 rm -rf "$PREFIX/share/huntervault-app"
 rm -f "$PREFIX/bin/huntervault" "$PREFIX/share/applications/huntervault.desktop" "$PREFIX/share/icons/hicolor/scalable/apps/huntervault.svg"
+for size in 48 64 128 256 512; do rm -f "$PREFIX/share/icons/hicolor/${size}x${size}/apps/huntervault.png"; done
 echo "✓ HunterVault removed."
 if [[ "${1:-}" == "--purge" ]]; then
   read -r -p "Delete ALL data in ${HUNTERVAULT_HOME:-$HOME/.local/share/huntervault}? Type YES: " ok

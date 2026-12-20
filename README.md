@@ -7,13 +7,24 @@
 **Local-first money, bounty & project tracker for Linux (built on Kali).**
 Income · expenses · upcoming payments · sources & percentages · projects with full history · PDF reports for any period.
 
-`Python stdlib only` · `SQLite` · `offline` · `127.0.0.1 only` · `English / العربية` · `dark / light`
+`Python stdlib only` · `SQLite` · `offline` · `127.0.0.1 only` · `English / Arabic` · `dark / light`
 
 [GitHub @asilenthunter](https://github.com/asilenthunter) · [Telegram t.me/xeecb](https://t.me/xeecb)
 
 </div>
 
 ---
+
+## Screenshots
+
+![Overview, dark theme](docs/screenshots/overview-dark.png)
+
+| Light theme | Arabic (RTL) |
+|---|---|
+| ![Overview, light theme](docs/screenshots/overview-light.png) | ![Overview in Arabic](docs/screenshots/overview-arabic.png) |
+
+<sub>Screenshots use fictional demo data.</sub>
+
 
 ## Why
 
@@ -54,7 +65,7 @@ cd HunterVault
 ./install.sh
 ```
 
-Then open **HunterVault** from the applications menu, or run:
+The installer adds **HunterVault** with its icon to your applications menu (under **Office**). Open it from there, or run:
 
 ```bash
 huntervault
@@ -107,9 +118,12 @@ huntervault [--port 8765] [--no-browser] [--browser auto|app|default] [--backup]
 ## Project layout
 
 ```
+install.sh / uninstall.sh / run.sh
+fonts.sh                # downloads + verifies fonts (run by install.sh / run.sh)
+assets/icons/           # app menu icons (PNG, 48–512 px)
+docs/screenshots/       # README images
 huntervault/
 ├── server.py           # HTTP server + JSON API + SQLite + backups + PDF (stdlib only)
-fonts.sh                # downloads + verifies fonts (run by install.sh / run.sh)
 └── static/
     ├── index.html      # app shell
     ├── app.css         # UI theme (dark + light)
@@ -120,43 +134,6 @@ fonts.sh                # downloads + verifies fonts (run by install.sh / run.sh
     ├── report.html/css/js  # printable A4 report
     └── icon.svg
 ```
-
----
-
-<div dir="rtl">
-
-## بالعربي
-
-**HunterVault** أداة محلية لإدارة أموالك كبج هنتر أو مستقل: الوارد والصادر والقادم، مصادر الدخل ونسبة كل مصدر، والمشاريع والمهام بسجل كامل مؤرخ.
-
-- **القيود:** المبلغ، التاريخ، العنوان، من/إلى (الجهة)، وصف قصير، المصدر، ومشروع مرتبط
-- **الصرف:** كل مصروف يجب أن يحدد مصدره (مثل التزامات، مصاريف شخصية، أدوات واشتراكات) وسبب الصرف، والمصادر تُحفظ للاستخدام لاحقاً
-- **التكرار:** كرر أي قيد أسبوعياً أو شهرياً أو سنوياً، فتظهر التكرارات القادمة في «القادم». مناسب للإيجار والأقساط والاشتراكات
-- **المظهر واللغة:** وضع داكن وفاتح (أو حسب النظام)، وعربي وإنكليزي بالكامل، مع زر تبديل سريع لكل منهما
-- **المصادر:** اكتب اسم مصدر جديد مثل «كشف ثغرات» أو «برمجة» فيُنشأ صنف تلقائياً، وكل مدخول بعده ينتمي له، مع نسبة كل مصدر في الفترة
-- **القادم:** المبالغ المعلّقة مقسمة إلى متأخر / الأيام السبعة القادمة / لاحقاً، مع زر «تم الاستلام»
-- **المشاريع:** الحالة والأولوية والمبلغ المتوقع والتواريخ والتفاصيل الطويلة وقائمة الخطوات والدفعات وسجل زمني تلقائي
-- **تقارير PDF:** لأسبوع، أو شهر، أو عدة أشهر، أو سنة، أو من تاريخ إلى تاريخ، أو كل شيء
-- **النسخ الاحتياطي:** لقطة يومية تلقائية، وتصدير واستعادة JSON، وتصدير CSV
-- **الخصوصية:** كل البيانات على جهازك فقط، والخادم يستمع على `127.0.0.1` فقط
-
-**التثبيت:**
-
-</div>
-
-```bash
-git clone https://github.com/asilenthunter/HunterVault.git && cd HunterVault && ./install.sh
-```
-
-<div dir="rtl">
-
-التنصيب يحمّل الخطوط (Inter و IBM Plex Sans Arabic) تلقائياً من مستودع Google Fonts الرسمي، ويتحقق من بصمة كل ملف قبل استخدامه.
-
-بعدها افتح **HunterVault** من قائمة التطبيقات. للتبديل بين العربية والإنكليزية أو بين الداكن والفاتح استخدم الزرين أسفل القائمة الجانبية.
-
-المطور: [@asilenthunter](https://github.com/asilenthunter) · قناة تيليجرام: [t.me/xeecb](https://t.me/xeecb)
-
-</div>
 
 ## Author
 
